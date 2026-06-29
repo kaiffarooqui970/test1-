@@ -35,7 +35,7 @@ export default function Layout() {
               className={({ isActive }) =>
                 `block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-red-600 text-white'
                     : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                 }`
               }

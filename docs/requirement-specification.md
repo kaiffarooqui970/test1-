@@ -197,9 +197,9 @@ Functional requirements are organised by module. Each row is one atomic feature.
 | Requirement | Detail |
 |-------------|--------|
 | Internal network | All containers on a single Docker bridge network (`pfims_net`); backend services not exposed on the host |
-| Exposed ports | Frontend: 3000, Gateway: 8000 |
+| Exposed ports | Frontend: 4000, Gateway: 8080 |
 | Internal ports | Auth: 8001, Finance: 8002, PostgreSQL: 5432 (internal only) |
-| CORS | Gateway configured to accept requests from `http://localhost:3000` |
+| CORS | Gateway configured to accept requests from `http://localhost:4000` |
 
 ---
 
@@ -215,7 +215,7 @@ Functional requirements are organised by module. Each row is one atomic feature.
 | **Deployment** | Docker + Docker Compose — mandated by brief; no Kubernetes in scope |
 | **Language count** | Three distinct languages used: TypeScript, Python, Java — satisfies the ≥ 3 language requirement |
 | **Inter-service protocol** | HTTP/JSON over the internal Docker network; services discover each other by container name |
-| **Authentication mechanism** | JWT (RS256) issued by the Auth service; verified by the Gateway on every protected request |
+| **Authentication mechanism** | JWT (HS256) issued by the Auth service using a shared secret key; verified by the Gateway on every protected request |
 
 ---
 
@@ -361,7 +361,7 @@ skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
 
 actor "User" as U
-participant "React Frontend\n:3000" as FE
+participant "React Frontend\n:4000" as FE
 participant "Gateway\n(Django REST)\n:8000" as GW
 participant "Auth Service\n(FastAPI)\n:8001" as AUTH
 database "PostgreSQL\n:5432" as DB
@@ -419,7 +419,7 @@ skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
 
 actor "User" as U
-participant "React Frontend\n:3000" as FE
+participant "React Frontend\n:4000" as FE
 participant "Gateway\n(Django REST)\n:8000" as GW
 participant "Finance Service\n(Spring Boot)\n:8002" as FIN
 database "PostgreSQL\n:5432" as DB
@@ -480,7 +480,7 @@ skinparam sequenceMessageAlign center
 skinparam responseMessageBelowArrow true
 
 actor "User" as U
-participant "React Frontend\n:3000" as FE
+participant "React Frontend\n:4000" as FE
 participant "Gateway\n(Django REST)\n:8000" as GW
 participant "Finance Service\n(Spring Boot)\n:8002" as FIN
 database "PostgreSQL\n:5432" as DB
@@ -670,7 +670,7 @@ RetirementProjection ..> Investment : uses current value of
 |---|-----------|-----------|
 | C1 | **JWT validation duplication.** Both the gateway (Python) and optionally the finance service (Java) need to validate JWTs. Implementing this consistently across languages is error-prone. | The gateway is the single validation point. The finance service trusts the `X-User-Id` header injected by the gateway after validation. The finance service is not exposed externally, so this trust is safe within the Docker network. |
 | C2 | **BigDecimal precision in compound-interest over 40 years.** Floating-point arithmetic accumulates error; a 0.001% drift compounds to a meaningful figure over four decades. | Java's `BigDecimal` with `MathContext.DECIMAL128` (34 significant digits) is used throughout the Finance service. No `double` arithmetic touches monetary or rate values. |
-| C3 | **Cross-origin requests (CORS).** The React frontend at port 3000 calls the Django gateway at port 8000; browsers block cross-origin requests by default. | Django's `django-cors-headers` package is configured on the gateway to allow `http://localhost:3000` in development; in production the gateway and frontend share a domain via a reverse proxy. |
+| C3 | **Cross-origin requests (CORS).** The React frontend at port 4000 calls the Django gateway at port 8080; browsers block cross-origin requests by default. | Django's `django-cors-headers` package is configured on the gateway to allow `http://localhost:4000` in development; in production the gateway and frontend share a domain via a reverse proxy. |
 | C4 | **Container startup ordering.** The Finance and Auth services must not start before PostgreSQL is ready to accept connections; Docker Compose's `depends_on` alone does not guarantee readiness. | Each backend service uses a wait-for-postgres loop (via a lightweight `pg_isready` health check in the Dockerfile entrypoint) and Docker Compose `healthcheck` + `depends_on: condition: service_healthy`. |
 | C5 | **Database schema ownership.** Both the Auth service and Finance service share one PostgreSQL instance but must own separate tables without coupling their migration histories. | Each service runs its own migration tool (Alembic for Auth, Flyway for Finance) against the same database but in a defined order (Auth migrations first, Finance migrations second), with schema separation enforced at the application layer via `user_id` scoping. |
 | C6 | **React state management across services.** Financial data comes from multiple gateway endpoints; keeping the UI in sync after a mutation (e.g., adding an investment updates both the investment list and the portfolio overview) requires careful cache invalidation. | React Query (TanStack Query) is used for server-state management; each mutation explicitly invalidates the relevant query keys, triggering a background refetch of affected views. |

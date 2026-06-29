@@ -109,15 +109,15 @@ export default function RetirementPage() {
       {projection && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           {/* Hero card */}
-          <div className="bg-indigo-600 text-white p-6 rounded-xl md:col-span-1 flex flex-col justify-between">
+          <div className="bg-red-600 text-white p-6 rounded-xl md:col-span-1 flex flex-col justify-between">
             <div>
-              <p className="text-indigo-200 text-xs font-medium uppercase tracking-wide">
+              <p className="text-red-200 text-xs font-medium uppercase tracking-wide">
                 Real Value at Age {projection.retirementAge}
               </p>
               <p className="text-4xl font-bold mt-2">{formatCurrency(projection.realFutureValue)}</p>
-              <p className="text-indigo-200 text-sm mt-1">In today&apos;s purchasing power</p>
+              <p className="text-red-200 text-sm mt-1">In today&apos;s purchasing power</p>
             </div>
-            <p className="text-indigo-300 text-xs mt-4">
+            <p className="text-red-300 text-xs mt-4">
               Inflation-adjusted @ {(projection.inflationRate * 100).toFixed(1)}% p.a.
             </p>
           </div>
@@ -159,7 +159,7 @@ export default function RetirementPage() {
                 value={form.retirementAge}
                 onChange={(e) => set('retirementAge', e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -170,7 +170,7 @@ export default function RetirementPage() {
                 onChange={(e) => set('monthlyContribution', e.target.value)}
                 required
                 placeholder="500"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -180,7 +180,7 @@ export default function RetirementPage() {
                 value={form.expectedAnnualReturn}
                 onChange={(e) => set('expectedAnnualReturn', e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
             <div>
@@ -190,7 +190,7 @@ export default function RetirementPage() {
                 value={form.expectedInflationRate}
                 onChange={(e) => set('expectedInflationRate', e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function RetirementPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors"
+            className="w-full px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors"
           >
             {saving ? 'Saving…' : 'Recalculate'}
           </button>

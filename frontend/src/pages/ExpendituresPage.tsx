@@ -107,7 +107,7 @@ export default function ExpendituresPage() {
         </div>
         <button
           onClick={openCreate}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+          className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
         >
           + Add Expenditure
         </button>
@@ -149,7 +149,7 @@ export default function ExpendituresPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-3 justify-end whitespace-nowrap">
-                      <button onClick={() => openEdit(e)} className="text-indigo-600 hover:text-indigo-800 text-xs font-medium">Edit</button>
+                      <button onClick={() => openEdit(e)} className="text-red-600 hover:text-red-800 text-xs font-medium">Edit</button>
                       <button onClick={() => handleDelete(e.id)} className="text-red-500 hover:text-red-700 text-xs font-medium">Delete</button>
                     </div>
                   </td>
@@ -168,19 +168,19 @@ export default function ExpendituresPage() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
-              <input value={form.category} onChange={(e) => set('category', e.target.value)} required placeholder="e.g. Rent, Groceries" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input value={form.category} onChange={(e) => set('category', e.target.value)} required placeholder="e.g. Rent, Groceries" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Amount (£)</label>
-              <input type="number" min="0.01" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} required placeholder="150.00" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="number" min="0.01" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} required placeholder="150.00" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Date</label>
-              <input type="date" value={form.date} onChange={(e) => set('date', e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="date" value={form.date} onChange={(e) => set('date', e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Description <span className="text-slate-400 font-normal text-xs">optional</span></label>
-              <input value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="Additional detail" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="Additional detail" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
           </div>
 
@@ -190,7 +190,7 @@ export default function ExpendituresPage() {
               type="checkbox"
               checked={form.recurring}
               onChange={(e) => set('recurring', e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-slate-300 text-red-600 focus:ring-red-500"
             />
             <label htmlFor="recurring-check" className="text-sm font-medium text-slate-700">
               Recurring expenditure
@@ -200,7 +200,7 @@ export default function ExpendituresPage() {
           {form.recurring && (
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Frequency</label>
-              <select value={form.frequency} onChange={(e) => set('frequency', e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <select value={form.frequency} onChange={(e) => set('frequency', e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
                 {FREQUENCIES.filter((f) => f !== 'ONE_TIME').map((f) => (
                   <option key={f} value={f}>{formatFrequency(f)}</option>
                 ))}
@@ -210,7 +210,7 @@ export default function ExpendituresPage() {
 
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={closeModal} className="flex-1 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">Cancel</button>
-            <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors">{saving ? 'Saving…' : editing ? 'Update' : 'Add Expenditure'}</button>
+            <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors">{saving ? 'Saving…' : editing ? 'Update' : 'Add Expenditure'}</button>
           </div>
         </form>
       </Modal>

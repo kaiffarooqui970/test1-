@@ -135,7 +135,7 @@ export default function InvestmentsPage() {
         </div>
         <button
           onClick={openCreate}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+          className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
         >
           + Add Investment
         </button>
@@ -174,7 +174,7 @@ export default function InvestmentsPage() {
                 <tr key={inv.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-4 py-3 font-medium text-slate-800">{inv.assetName}</td>
                   <td className="px-4 py-3">
-                    <span className="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded text-xs font-medium">
+                    <span className="bg-red-50 text-red-700 px-2 py-0.5 rounded text-xs font-medium">
                       {formatAssetType(inv.assetType)}
                     </span>
                   </td>
@@ -202,7 +202,7 @@ export default function InvestmentsPage() {
                     <div className="flex gap-3 justify-end whitespace-nowrap">
                       <button
                         onClick={() => openEdit(inv)}
-                        className="text-indigo-600 hover:text-indigo-800 text-xs font-medium"
+                        className="text-red-600 hover:text-red-800 text-xs font-medium"
                       >
                         Edit
                       </button>
@@ -236,7 +236,7 @@ export default function InvestmentsPage() {
               onChange={(e) => set('assetName', e.target.value)}
               required
               placeholder="e.g. Apple Inc, Bitcoin, Vanguard FTSE All-World"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
             />
           </div>
 
@@ -246,7 +246,7 @@ export default function InvestmentsPage() {
               <select
                 value={form.assetType}
                 onChange={(e) => set('assetType', e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               >
                 {ASSET_TYPES.map((t) => (
                   <option key={t} value={t}>{formatAssetType(t)}</option>
@@ -264,7 +264,7 @@ export default function InvestmentsPage() {
                 onChange={(e) => set('amountInvested', e.target.value)}
                 required
                 placeholder="1000.00"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
 
@@ -276,7 +276,7 @@ export default function InvestmentsPage() {
                 onChange={(e) => set('purchaseDate', e.target.value)}
                 required
                 max={new Date().toISOString().split('T')[0]}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
 
@@ -291,7 +291,7 @@ export default function InvestmentsPage() {
                 onChange={(e) => set('expectedReturnRate', e.target.value)}
                 required
                 placeholder="7.00"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
 
@@ -308,7 +308,7 @@ export default function InvestmentsPage() {
                 value={form.actualReturnRate}
                 onChange={(e) => set('actualReturnRate', e.target.value)}
                 placeholder="—"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
           </div>
@@ -322,7 +322,7 @@ export default function InvestmentsPage() {
               onChange={(e) => set('notes', e.target.value)}
               rows={2}
               placeholder="Any notes about this holding…"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 resize-none"
             />
           </div>
 
@@ -337,7 +337,7 @@ export default function InvestmentsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors"
+              className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors"
             >
               {saving ? 'Saving…' : editing ? 'Update' : 'Add Investment'}
             </button>

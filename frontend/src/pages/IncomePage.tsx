@@ -100,7 +100,7 @@ export default function IncomePage() {
         </div>
         <button
           onClick={openCreate}
-          className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+          className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
         >
           + Add Income
         </button>
@@ -139,7 +139,7 @@ export default function IncomePage() {
                   <td className="px-4 py-3 text-slate-500">{s.endDate ? formatDate(s.endDate) : '—'}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-3 justify-end whitespace-nowrap">
-                      <button onClick={() => openEdit(s)} className="text-indigo-600 hover:text-indigo-800 text-xs font-medium">Edit</button>
+                      <button onClick={() => openEdit(s)} className="text-red-600 hover:text-red-800 text-xs font-medium">Edit</button>
                       <button onClick={() => handleDelete(s.id)} className="text-red-500 hover:text-red-700 text-xs font-medium">Delete</button>
                     </div>
                   </td>
@@ -157,31 +157,31 @@ export default function IncomePage() {
           )}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Source Name</label>
-            <input value={form.sourceName} onChange={(e) => set('sourceName', e.target.value)} required placeholder="e.g. Salary, Freelance" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input value={form.sourceName} onChange={(e) => set('sourceName', e.target.value)} required placeholder="e.g. Salary, Freelance" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Amount (£)</label>
-              <input type="number" min="0.01" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} required placeholder="3000.00" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="number" min="0.01" step="0.01" value={form.amount} onChange={(e) => set('amount', e.target.value)} required placeholder="3000.00" className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Frequency</label>
-              <select value={form.frequency} onChange={(e) => set('frequency', e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <select value={form.frequency} onChange={(e) => set('frequency', e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
                 {FREQUENCIES.map((f) => <option key={f} value={f}>{formatFrequency(f)}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Start Date</label>
-              <input type="date" value={form.startDate} onChange={(e) => set('startDate', e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="date" value={form.startDate} onChange={(e) => set('startDate', e.target.value)} required className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">End Date <span className="text-slate-400 font-normal text-xs">optional</span></label>
-              <input type="date" value={form.endDate} onChange={(e) => set('endDate', e.target.value)} min={form.startDate} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="date" value={form.endDate} onChange={(e) => set('endDate', e.target.value)} min={form.startDate} className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
             </div>
           </div>
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={closeModal} className="flex-1 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">Cancel</button>
-            <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors">{saving ? 'Saving…' : editing ? 'Update' : 'Add Source'}</button>
+            <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-sm font-medium transition-colors">{saving ? 'Saving…' : editing ? 'Update' : 'Add Source'}</button>
           </div>
         </form>
       </Modal>
